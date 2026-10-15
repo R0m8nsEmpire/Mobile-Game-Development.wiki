@@ -1,4 +1,5 @@
 # **Basic Overview**
+### **Game Concept**
  - Planet Protector
 	 - You run a company protecting planets 1 at a time.
 		 - Once a planet has survived a certain amount of waves, you can sell the Defence System back to the planet for large amounts of Company money.
