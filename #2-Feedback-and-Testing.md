@@ -6,7 +6,7 @@ I have added a background. This is a stary background which also rotates along w
 <img width="488" height="477" alt="image" src="https://github.com/user-attachments/assets/8ad3797f-200e-4ec1-af8c-6044e8b65164" />
 
 
-### Camera Shake and effects when enemies are destroyed
+### Camera Shake and Hit Freeze
 This has not been incorporated yet as I would consider this as Polish and something that should be added once all of the main game features have been added.
 
 ### UI
@@ -17,15 +17,30 @@ The UI has been improved from the feedback I was given. All UI Elements are now 
 
 # Testing
 
-### Device Details
-Android device with 4gb of ram.
+### Device Details - 5th November
+Android device - Moto G9 Play - Android 11
 ### Rotating the game to follow the rotation of the phone.
-This is something that did go through some inital phases of trial and error. This was because I needed to find out which sensor needed to be used.
-I first tried using the gyroscope which did work to an extent, however it wouldn't always rotate the objects to face up and depending on the orientation of the phone it wouldn't move them at all.
+ - Test - Rotate the phone to see if the game follows the rotation
+ - Expected Result - The game rotates to always face up
+ - Result - The game assets rotated but it was not reliable
+ - Fault - None.
 
-Afterwards I tried setting it up using the Gravity Sensor. This worked a lot better and is the one I ended up using. Using this sensor meant that the objects will always face upwards in the real world no matter the phones orientation. Doing it this way also meant that I could add an offset, so if the player is lying down they can reset the orientation, so the game is rotates to face the direction that would currently be up.
+### Save System - 11th December
+ - Test - Play the game for a few minutes and have it save, reload the game to see if it saved.
+ - Expected Result - The Game loads all the saved data.
+ - Result - The game restart didn't update some UI after saving and loading
+ - Fault - UI not showing the correct variable - Either not saving the variable, or not updating the UI
+ - Action - Fixed  in Commit "78389d3" or branch merge #23. The UI was updating before the save data would load.
 
-<img width="522" height="230" alt="image" src="https://github.com/user-attachments/assets/34b08c53-2114-4219-b33f-7f81a6f4b987" />
+### Wave System - 11th November
+ - Test - Play through 10 waves of the game until I earn a rebirth
+ - Expected Result - Players can play through all 10 waves, upon the 10th their game restarts and they earn a rebirth
+ - Result - The game grants a rebirth upon completing the tenth wave
+ - Fault - None
 
-### Object Pooling
-This is something that was done from the very beginning as to not use up too much performance on the phone.
+### Defences loading on game reset - 11th December
+ - Test restart the game after purchasing upgrades
+ - Expected Results - All Upgrades are restored when the game is reset
+ - Result - Missiles stop spawning after the game restarts and the shield defences do not appear
+ - Fault - Upgrades not being restored on game restart
+ - Action - Adding a bool check which is saved and is marked true when missiles are bought. Then on game load if it is true it enables the spawning script for them. And the amount of shield defences enabled are saved and are then it enables only this amount when the game loads.
