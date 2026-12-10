@@ -43,4 +43,4 @@ Android device - Moto G9 Play - Android 11
  - Expected Results - All Upgrades are restored when the game is reset
  - Result - Missiles stop spawning after the game restarts and the shield defences do not appear
  - Fault - Upgrades not being restored on game restart
- - Action - Adding a bool check which is saved and is marked true when missiles are bought. Then on game load if it is true it enables the spawning script for them. And the amount of shield defences enabled are saved and are then it enables only this amount when the game loads.
+ - Action - Fixed in commit "0287f7c" or branch merge #23 - Adding a bool check which is saved and is marked true when missiles are bought. Then on game load if it is true it enables the spawning script for them. And the amount of shield defences enabled are saved and are then it enables only this amount when the game loads.
